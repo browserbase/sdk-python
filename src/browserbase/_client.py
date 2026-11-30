@@ -54,7 +54,6 @@ if TYPE_CHECKING:
     from .resources.labels import LabelsResource, AsyncLabelsResource
     from .resources.search import SearchResource, AsyncSearchResource
     from .resources.secrets import SecretsResource, AsyncSecretsResource
-    from .resources.contexts import ContextsResource, AsyncContextsResource
     from .resources.projects import ProjectsResource, AsyncProjectsResource
     from .resources.webhooks import WebhooksResource, AsyncWebhooksResource
     from .resources.downloads import DownloadsResource, AsyncDownloadsResource
@@ -62,6 +61,7 @@ if TYPE_CHECKING:
     from .resources.extensions import ExtensionsResource, AsyncExtensionsResource
     from .resources.certificates import CertificatesResource, AsyncCertificatesResource
     from .resources.agents.agents import AgentsResource, AsyncAgentsResource
+    from .resources.contexts.contexts import ContextsResource, AsyncContextsResource
     from .resources.sessions.sessions import SessionsResource, AsyncSessionsResource
     from .resources.functions.functions import FunctionsResource, AsyncFunctionsResource
     from .resources.navigation_policies import NavigationPoliciesResource, AsyncNavigationPoliciesResource
