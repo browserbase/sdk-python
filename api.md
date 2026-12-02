@@ -148,7 +148,7 @@ Methods:
 Types:
 
 ```python
-from browserbase.types import StaticProxyListResponse
+from browserbase.types import StaticProxy, StaticProxyListResponse
 ```
 
 Methods:

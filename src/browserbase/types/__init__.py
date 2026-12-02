@@ -11,6 +11,7 @@ from .webhook import Webhook as Webhook
 from .download import Download as Download
 from .extension import Extension as Extension
 from .certificate import Certificate as Certificate
+from .static_proxy import StaticProxy as StaticProxy
 from .project_usage import ProjectUsage as ProjectUsage
 from .secrets_keypair import SecretsKeypair as SecretsKeypair
 from .agent_list_params import AgentListParams as AgentListParams

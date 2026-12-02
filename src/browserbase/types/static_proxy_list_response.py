@@ -5,13 +5,14 @@ from typing import List, Optional
 from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
+from .static_proxy import StaticProxy
 
 __all__ = ["StaticProxyListResponse"]
 
 
 class StaticProxyListResponse(BaseModel):
-    data: List[str]
-    """IDs of your static proxies. Use as proxyId when creating a session."""
+    data: List[StaticProxy]
+    """Your static proxies."""
 
     limit: int
 
