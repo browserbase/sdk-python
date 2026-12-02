@@ -1,5 +1,39 @@
 # Changelog
 
+## [1.29.0](https://github.com/browserbase/sdk-python/compare/v1.28.0...v1.29.0) (2026-12-01)
+
+
+### Features
+
+* **api:** fetch accepts allowedDomains ([#235](https://github.com/browserbase/sdk-python/issues/235)) ([20db2d0](https://github.com/browserbase/sdk-python/commit/20db2d0838f710989d5ba969fc0973b9cdf3ff75))
+* **api:** webhooks can subscribe to sessions.navigations.blocked ([#237](https://github.com/browserbase/sdk-python/issues/237)) ([db9df2b](https://github.com/browserbase/sdk-python/commit/db9df2bd8c86c6812c302e398916026dfef1431f))
+
+## [1.28.0](https://github.com/browserbase/sdk-python/compare/v1.27.0...v1.28.0) (2026-11-19)
+
+
+### Features
+
+* **api:** Add browser size selection with `regular`, `large`, and `xlarge` options. ([7d46201](https://github.com/browserbase/sdk-python/commit/7d462012629647f80678cbf8367f747bb248aad6))
+* require Python 3.11+ ([#231](https://github.com/browserbase/sdk-python/issues/231)) ([c9f5afa](https://github.com/browserbase/sdk-python/commit/c9f5afa8eb158af9efe145cc1297df57ab53ee3a))
+
+
+### Build System
+
+* **deps:** bump certifi from 2026.1.4 to 2026.10.18 ([#228](https://github.com/browserbase/sdk-python/issues/228)) ([92619ea](https://github.com/browserbase/sdk-python/commit/92619ea477b5d06022d8244d79200c4c673124e7))
+
+## [1.27.0](https://github.com/browserbase/sdk-python/compare/v1.26.0...v1.27.0) (2026-11-17)
+
+
+### Features
+
+* **api:** api-types: stop rejecting valid URLs on /v1/fetch ([5d74fb4](https://github.com/browserbase/sdk-python/commit/5d74fb4611a1c6f568da4b3c2a18aa3201cdf3bd))
+* **api:** Publish search filter params in SDK and docs specs ([c7c99c7](https://github.com/browserbase/sdk-python/commit/c7c99c7849eb4f648621dd1c9ac9087574bbcbe0))
+
+
+### Documentation
+
+* Add copy and link for new search api params ([dfaddfe](https://github.com/browserbase/sdk-python/commit/dfaddfed27ba7502948c66e0d23df74c3514cc67))
+
 ## [1.26.0](https://github.com/browserbase/sdk-python/compare/v1.25.0...v1.26.0) (2026-11-13)
 
 

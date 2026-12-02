@@ -48,6 +48,7 @@ class TestSessions:
                 "os": "windows",
                 "record_session": True,
                 "risk_policy_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "size": "regular",
                 "solve_captchas": True,
                 "verified": True,
                 "viewport": {
@@ -73,6 +74,14 @@ class TestSessions:
             ],
             proxy_settings={"ca_certificates": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"]},
             region="us-west-2",
+            stagehand={
+                "client_info": {
+                    "name": "x",
+                    "version": "x",
+                },
+                "extension_fingerprint": "ecc2efdd09bd231a9ad9bd2aada37aa7ccc3d38a03cc25beb6c28aa0aaa316be",
+                "protocol_version": "869.6101.6934",
+            },
             api_timeout=60,
             user_metadata={"foo": "bar"},
         )
@@ -346,6 +355,7 @@ class TestAsyncSessions:
                 "os": "windows",
                 "record_session": True,
                 "risk_policy_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                "size": "regular",
                 "solve_captchas": True,
                 "verified": True,
                 "viewport": {
@@ -371,6 +381,14 @@ class TestAsyncSessions:
             ],
             proxy_settings={"ca_certificates": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"]},
             region="us-west-2",
+            stagehand={
+                "client_info": {
+                    "name": "x",
+                    "version": "x",
+                },
+                "extension_fingerprint": "ecc2efdd09bd231a9ad9bd2aada37aa7ccc3d38a03cc25beb6c28aa0aaa316be",
+                "protocol_version": "869.6101.6934",
+            },
             api_timeout=60,
             user_metadata={"foo": "bar"},
         )

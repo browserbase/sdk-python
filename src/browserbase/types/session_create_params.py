@@ -19,6 +19,9 @@ __all__ = [
     "ProxiesUnionMember0ExternalProxyConfig",
     "ProxiesUnionMember0NoneProxyConfig",
     "ProxySettings",
+    "Stagehand",
+    "StagehandStagehandSettings",
+    "StagehandStagehandSettingsClientInfo",
 ]
 
 
@@ -62,6 +65,13 @@ class SessionCreateParams(TypedDict, total=False):
 
     region: Literal["us-west-2", "us-east-1", "eu-central-1", "ap-southeast-1"]
     """The region where the Session should run."""
+
+    stagehand: Stagehand
+    """
+    Set to true to load the browser extension the Stagehand SDK uses, provided by
+    Browserbase, into the session. A Stagehand client can pass an object with its
+    details instead, which also loads it.
+    """
 
     api_timeout: Annotated[int, PropertyInfo(alias="timeout")]
     """Duration in seconds after which the session will automatically end.
@@ -134,11 +144,10 @@ class BrowserSettings(TypedDict, total=False):
     """
 
     ignore_certificate_errors: Annotated[bool, PropertyInfo(alias="ignoreCertificateErrors")]
-    """Enable or disable ignoring of certificate errors in the browser.
-
-    Defaults to `false`, so TLS certificate validation is enforced; set to `true` to
-    ignore certificate errors (for example, to reach hosts with expired or
-    self-signed certificates).
+    """
+    Set `true` to ignore TLS certificate errors in the browser session (for example,
+    to reach hosts with expired or self-signed certificates). When omitted, your
+    project's default applies.
     """
 
     log_session: Annotated[bool, PropertyInfo(alias="logSession")]
@@ -160,6 +169,13 @@ class BrowserSettings(TypedDict, total=False):
     policy as it was when the session started; later edits apply to sessions that
     start afterwards. Browserbase enforces it only when navigation policy
     enforcement is enabled for the project.
+    """
+
+    size: Literal["regular", "large", "xlarge"]
+    """Size of the browser.
+
+    Larger sizes provide more resources to improve performance for intensive tasks.
+    Defaults to `regular`.
     """
 
     solve_captchas: Annotated[bool, PropertyInfo(alias="solveCaptchas")]
@@ -250,3 +266,35 @@ class ProxySettings(TypedDict, total=False):
 
     ca_certificates: Annotated[SequenceNotStr[str], PropertyInfo(alias="caCertificates")]
     """The TLS certificate IDs to trust. Optional."""
+
+
+class StagehandStagehandSettingsClientInfo(TypedDict, total=False):
+    """The Stagehand client that created the session."""
+
+    name: Required[str]
+    """Name of the Stagehand client."""
+
+    version: Required[str]
+    """Version of the Stagehand client."""
+
+
+class StagehandStagehandSettings(TypedDict, total=False):
+    """Details a Stagehand client sends about itself.
+
+    The API returns 400 for keys it does not recognize.
+    """
+
+    client_info: Annotated[StagehandStagehandSettingsClientInfo, PropertyInfo(alias="clientInfo")]
+    """The Stagehand client that created the session."""
+
+    extension_fingerprint: Annotated[str, PropertyInfo(alias="extensionFingerprint")]
+    """
+    SHA-256 fingerprint of the Stagehand extension build the client ships with, as
+    64 lowercase hex characters. The API does not verify it.
+    """
+
+    protocol_version: Annotated[str, PropertyInfo(alias="protocolVersion")]
+    """The Stagehand protocol version the client speaks, as a SemVer 2.0.0 string."""
+
+
+Stagehand: TypeAlias = Union[StagehandStagehandSettings, bool]
