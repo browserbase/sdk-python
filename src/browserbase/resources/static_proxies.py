@@ -54,7 +54,7 @@ class StaticProxiesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StaticProxyListResponse:
         """
-        List enabled static proxy IDs assigned to your organization, newest first.
+        List the IDs of static proxies assigned to your organization, newest first.
 
         Args:
           extra_headers: Send extra headers
@@ -117,7 +117,7 @@ class AsyncStaticProxiesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StaticProxyListResponse:
         """
-        List enabled static proxy IDs assigned to your organization, newest first.
+        List the IDs of static proxies assigned to your organization, newest first.
 
         Args:
           extra_headers: Send extra headers

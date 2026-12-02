@@ -11,7 +11,7 @@ __all__ = ["StaticProxyListResponse"]
 
 class StaticProxyListResponse(BaseModel):
     data: List[str]
-    """IDs of enabled static proxies. Use as proxyId when creating a session."""
+    """IDs of your static proxies. Use as proxyId when creating a session."""
 
     limit: int
 
