@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.29.0](https://github.com/browserbase/sdk-python/compare/v1.28.0...v1.29.0) (2026-12-01)
+
+
+### Features
+
+* **api:** fetch accepts allowedDomains ([#235](https://github.com/browserbase/sdk-python/issues/235)) ([20db2d0](https://github.com/browserbase/sdk-python/commit/20db2d0838f710989d5ba969fc0973b9cdf3ff75))
+* **api:** webhooks can subscribe to sessions.navigations.blocked ([#237](https://github.com/browserbase/sdk-python/issues/237)) ([db9df2b](https://github.com/browserbase/sdk-python/commit/db9df2bd8c86c6812c302e398916026dfef1431f))
+
 ## [1.28.0](https://github.com/browserbase/sdk-python/compare/v1.27.0...v1.28.0) (2026-11-19)
 
 
