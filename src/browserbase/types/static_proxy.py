@@ -14,7 +14,4 @@ class StaticProxy(BaseModel):
     """Use as proxyId when creating a session."""
 
     ip: Optional[str] = None
-    """The IP address websites see for this proxy.
-
-    Omitted until Browserbase has checked the proxy.
-    """
+    """The IP address websites see for this proxy."""
