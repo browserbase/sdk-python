@@ -52,8 +52,8 @@ class TestSessions:
                 "solve_captchas": True,
                 "verified": True,
                 "viewport": {
-                    "height": 0,
-                    "width": 0,
+                    "height": 1,
+                    "width": 1,
                 },
             },
             extension_id="extensionId",
@@ -359,8 +359,8 @@ class TestAsyncSessions:
                 "solve_captchas": True,
                 "verified": True,
                 "viewport": {
-                    "height": 0,
-                    "width": 0,
+                    "height": 1,
+                    "width": 1,
                 },
             },
             extension_id="extensionId",
