@@ -37,7 +37,7 @@ class Webhook(BaseModel):
             "sessions.navigations.blocked",
         ]
     ] = FieldInfo(alias="eventTypes")
-    """Event types this webhook subscribes to. Unknown types are rejected."""
+    """Event types this webhook subscribes to."""
 
     project_id: str = FieldInfo(alias="projectId")
     """The project the webhook belongs to."""
