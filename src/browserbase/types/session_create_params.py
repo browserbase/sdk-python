@@ -97,11 +97,16 @@ class BrowserSettingsContext(TypedDict, total=False):
 
 
 class BrowserSettingsViewport(TypedDict, total=False):
-    height: int
-    """The height of the browser."""
+    """The page's size.
 
-    width: int
-    """The width of the browser."""
+    Without one, a session's page is 2560x1440, or 1280x720 with Verified (384x696 for mobile, 800x1200 for tablet). A Verified session keeps a custom viewport, up to 3840x2160, only if Browserbase turns on custom viewports for your project; otherwise it gets its platform's default. Any session's viewport is at most 16384x16384.
+    """
+
+    height: Required[int]
+    """The height of the page in CSS pixels."""
+
+    width: Required[int]
+    """The width of the page in CSS pixels."""
 
 
 class BrowserSettings(TypedDict, total=False):
@@ -185,6 +190,14 @@ class BrowserSettings(TypedDict, total=False):
     """Verified Browser Mode"""
 
     viewport: BrowserSettingsViewport
+    """The page's size.
+
+    Without one, a session's page is 2560x1440, or 1280x720 with Verified (384x696
+    for mobile, 800x1200 for tablet). A Verified session keeps a custom viewport, up
+    to 3840x2160, only if Browserbase turns on custom viewports for your project;
+    otherwise it gets its platform's default. Any session's viewport is at most
+    16384x16384.
+    """
 
 
 class ProxiesUnionMember0BrowserbaseProxyConfigGeolocation(TypedDict, total=False):
