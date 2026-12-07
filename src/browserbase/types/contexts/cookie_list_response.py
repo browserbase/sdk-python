@@ -15,4 +15,4 @@ class CookieListResponse(BaseModel):
     cookies: List[ContextCookie]
 
     saved_at: datetime = FieldInfo(alias="savedAt")
-    """When the Context's cookies were last saved."""
+    """When the cookies were saved."""

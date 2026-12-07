@@ -51,10 +51,10 @@ class CookiesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CookieListResponse:
-        """Lists the cookies a Context's last persisted session saved, without their
-        values.
+        """Lists a Context's saved cookies, without their values.
 
-        Returns 404 when the Context has no saved cookie details yet.
+        Returns 404 when the
+        Context has no saved cookies yet.
 
         Args:
           extra_headers: Send extra headers
@@ -107,10 +107,10 @@ class AsyncCookiesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> CookieListResponse:
-        """Lists the cookies a Context's last persisted session saved, without their
-        values.
+        """Lists a Context's saved cookies, without their values.
 
-        Returns 404 when the Context has no saved cookie details yet.
+        Returns 404 when the
+        Context has no saved cookies yet.
 
         Args:
           extra_headers: Send extra headers
