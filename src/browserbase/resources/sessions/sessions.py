@@ -396,7 +396,7 @@ class SessionsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Permanently delete Browserbase-managed S3 session logs, recordings and CDP logs
+        Permanently delete Browserbase-managed S3 session logs, recordings, and CDP logs
         for an ended session. Repeating the request is safe, including after a partial
         failure.
 
@@ -781,7 +781,7 @@ class AsyncSessionsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Permanently delete Browserbase-managed S3 session logs, recordings and CDP logs
+        Permanently delete Browserbase-managed S3 session logs, recordings, and CDP logs
         for an ended session. Repeating the request is safe, including after a partial
         failure.
 
