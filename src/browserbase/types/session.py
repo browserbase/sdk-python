@@ -41,7 +41,7 @@ class Session(BaseModel):
 
     ended_at: Optional[datetime] = FieldInfo(alias="endedAt", default=None)
 
-    navigation_policy_id: Optional[str] = FieldInfo(alias="navigationPolicyId", default=None)
+    risk_policy_id: Optional[str] = FieldInfo(alias="riskPolicyId", default=None)
     """
     The navigation policy the Session ran under: the one sent as
     `browserSettings.riskPolicyId`, or the project's default when none was sent.
