@@ -41,6 +41,14 @@ class Session(BaseModel):
 
     ended_at: Optional[datetime] = FieldInfo(alias="endedAt", default=None)
 
+    risk_policy_id: Optional[str] = FieldInfo(alias="riskPolicyId", default=None)
+    """
+    The navigation policy the Session ran under: the one sent as
+    `browserSettings.riskPolicyId`, or the project's default when none was sent.
+    Absent when the Session ran without a navigation policy. Not returned when
+    listing Sessions.
+    """
+
     size: Optional[Literal["regular", "large", "xlarge"]] = None
     """Size of the browser used for the session."""
 
