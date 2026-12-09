@@ -43,10 +43,9 @@ class Session(BaseModel):
 
     risk_policy_id: Optional[str] = FieldInfo(alias="riskPolicyId", default=None)
     """
-    The navigation policy the Session ran under: the one sent as
-    `browserSettings.riskPolicyId`, or the project's default when none was sent.
-    Absent when the Session ran without a navigation policy. Not returned when
-    listing Sessions.
+    The navigation policy the Session ran under: the `browserSettings.riskPolicyId`
+    you sent, or your project's default if you sent none. Absent when the Session
+    ran without a navigation policy. List Sessions doesn't return it.
     """
 
     size: Optional[Literal["regular", "large", "xlarge"]] = None
