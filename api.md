@@ -23,10 +23,22 @@ from browserbase.types import Context, ContextCreateResponse, ContextUpdateRespo
 
 Methods:
 
-- <code title="post /v1/contexts">client.contexts.<a href="./src/browserbase/resources/contexts.py">create</a>(\*\*<a href="src/browserbase/types/context_create_params.py">params</a>) -> <a href="./src/browserbase/types/context_create_response.py">ContextCreateResponse</a></code>
-- <code title="get /v1/contexts/{id}">client.contexts.<a href="./src/browserbase/resources/contexts.py">retrieve</a>(id) -> <a href="./src/browserbase/types/context.py">Context</a></code>
-- <code title="put /v1/contexts/{id}">client.contexts.<a href="./src/browserbase/resources/contexts.py">update</a>(id) -> <a href="./src/browserbase/types/context_update_response.py">ContextUpdateResponse</a></code>
-- <code title="delete /v1/contexts/{id}">client.contexts.<a href="./src/browserbase/resources/contexts.py">delete</a>(id) -> None</code>
+- <code title="post /v1/contexts">client.contexts.<a href="./src/browserbase/resources/contexts/contexts.py">create</a>(\*\*<a href="src/browserbase/types/context_create_params.py">params</a>) -> <a href="./src/browserbase/types/context_create_response.py">ContextCreateResponse</a></code>
+- <code title="get /v1/contexts/{id}">client.contexts.<a href="./src/browserbase/resources/contexts/contexts.py">retrieve</a>(id) -> <a href="./src/browserbase/types/context.py">Context</a></code>
+- <code title="put /v1/contexts/{id}">client.contexts.<a href="./src/browserbase/resources/contexts/contexts.py">update</a>(id) -> <a href="./src/browserbase/types/context_update_response.py">ContextUpdateResponse</a></code>
+- <code title="delete /v1/contexts/{id}">client.contexts.<a href="./src/browserbase/resources/contexts/contexts.py">delete</a>(id) -> None</code>
+
+## Cookies
+
+Types:
+
+```python
+from browserbase.types.contexts import ContextCookie, CookieListResponse
+```
+
+Methods:
+
+- <code title="get /v1/contexts/{id}/cookies">client.contexts.cookies.<a href="./src/browserbase/resources/contexts/cookies.py">list</a>(id) -> <a href="./src/browserbase/types/contexts/cookie_list_response.py">CookieListResponse</a></code>
 
 # Downloads
 

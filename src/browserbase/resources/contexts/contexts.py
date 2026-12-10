@@ -6,26 +6,38 @@ import typing_extensions
 
 import httpx
 
-from ..types import context_create_params
-from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
-from .._utils import path_template, maybe_transform, async_maybe_transform
-from .._compat import cached_property
-from .._resource import SyncAPIResource, AsyncAPIResource
-from .._response import (
+from ...types import context_create_params
+from .cookies import (
+    CookiesResource,
+    AsyncCookiesResource,
+    CookiesResourceWithRawResponse,
+    AsyncCookiesResourceWithRawResponse,
+    CookiesResourceWithStreamingResponse,
+    AsyncCookiesResourceWithStreamingResponse,
+)
+from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
+from ..._compat import cached_property
+from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from .._base_client import make_request_options
-from ..types.context import Context
-from ..types.context_create_response import ContextCreateResponse
-from ..types.context_update_response import ContextUpdateResponse
+from ..._base_client import make_request_options
+from ...types.context import Context
+from ...types.context_create_response import ContextCreateResponse
+from ...types.context_update_response import ContextUpdateResponse
 
 __all__ = ["ContextsResource", "AsyncContextsResource"]
 
 
 class ContextsResource(SyncAPIResource):
+    @cached_property
+    def cookies(self) -> CookiesResource:
+        return CookiesResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> ContextsResourceWithRawResponse:
         """
@@ -196,6 +208,10 @@ class ContextsResource(SyncAPIResource):
 
 
 class AsyncContextsResource(AsyncAPIResource):
+    @cached_property
+    def cookies(self) -> AsyncCookiesResource:
+        return AsyncCookiesResource(self._client)
+
     @cached_property
     def with_raw_response(self) -> AsyncContextsResourceWithRawResponse:
         """
@@ -384,6 +400,10 @@ class ContextsResourceWithRawResponse:
             contexts.delete,
         )
 
+    @cached_property
+    def cookies(self) -> CookiesResourceWithRawResponse:
+        return CookiesResourceWithRawResponse(self._contexts.cookies)
+
 
 class AsyncContextsResourceWithRawResponse:
     def __init__(self, contexts: AsyncContextsResource) -> None:
@@ -403,6 +423,10 @@ class AsyncContextsResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             contexts.delete,
         )
+
+    @cached_property
+    def cookies(self) -> AsyncCookiesResourceWithRawResponse:
+        return AsyncCookiesResourceWithRawResponse(self._contexts.cookies)
 
 
 class ContextsResourceWithStreamingResponse:
@@ -424,6 +448,10 @@ class ContextsResourceWithStreamingResponse:
             contexts.delete,
         )
 
+    @cached_property
+    def cookies(self) -> CookiesResourceWithStreamingResponse:
+        return CookiesResourceWithStreamingResponse(self._contexts.cookies)
+
 
 class AsyncContextsResourceWithStreamingResponse:
     def __init__(self, contexts: AsyncContextsResource) -> None:
@@ -443,3 +471,7 @@ class AsyncContextsResourceWithStreamingResponse:
         self.delete = async_to_streamed_response_wrapper(
             contexts.delete,
         )
+
+    @cached_property
+    def cookies(self) -> AsyncCookiesResourceWithStreamingResponse:
+        return AsyncCookiesResourceWithStreamingResponse(self._contexts.cookies)
