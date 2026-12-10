@@ -81,12 +81,10 @@ class SessionCreateParams(TypedDict, total=False):
     """
 
     user_metadata: Annotated[Dict[str, object], PropertyInfo(alias="userMetadata")]
-    """User metadata to attach to the session.
+    """Attach a flat JSON object with string values to organize and filter sessions.
 
-    Use a flat JSON object with string values, at most 20 top-level fields, and at
-    most 512 characters. The API enforces the new shape and field limits as they
-    roll out. See
-    [Session Metadata](/platform/browser/core-features/session-metadata).
+    See [Session Metadata](/platform/browser/core-features/session-metadata) for
+    examples and limits.
     """
 
 
