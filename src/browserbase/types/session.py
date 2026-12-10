@@ -8,7 +8,27 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["Session"]
+__all__ = ["Session", "RiskPolicy"]
+
+
+class RiskPolicy(BaseModel):
+    """The navigation policy the Session ran under.
+
+    Absent when the Session ran without a navigation policy.
+    """
+
+    id: str
+    """
+    The navigation policy's ID: the `browserSettings.riskPolicyId` you sent, or your
+    project's default if you sent none.
+    """
+
+    version: Optional[int] = None
+    """The version of the policy the Session ran under.
+
+    A policy starts at version 1 and each update makes the next one. Absent for a
+    Session created before policies had versions.
+    """
 
 
 class Session(BaseModel):
@@ -40,6 +60,12 @@ class Session(BaseModel):
     """Optional. The Context linked to the Session."""
 
     ended_at: Optional[datetime] = FieldInfo(alias="endedAt", default=None)
+
+    risk_policy: Optional[RiskPolicy] = FieldInfo(alias="riskPolicy", default=None)
+    """The navigation policy the Session ran under.
+
+    Absent when the Session ran without a navigation policy.
+    """
 
     size: Optional[Literal["regular", "large", "xlarge"]] = None
     """Size of the browser used for the session."""
