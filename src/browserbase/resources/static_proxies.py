@@ -57,6 +57,11 @@ class StaticProxiesResource(SyncAPIResource):
         List the static proxies assigned to your organization, newest first.
 
         Args:
+          cursor: Pagination cursor. Pass the nextCursor from the previous response to fetch the
+              next page. Omit to start from the first page.
+
+          limit: Maximum number of results to return.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -120,6 +125,11 @@ class AsyncStaticProxiesResource(AsyncAPIResource):
         List the static proxies assigned to your organization, newest first.
 
         Args:
+          cursor: Pagination cursor. Pass the nextCursor from the previous response to fetch the
+              next page. Omit to start from the first page.
+
+          limit: Maximum number of results to return.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
