@@ -81,10 +81,10 @@ class SessionCreateParams(TypedDict, total=False):
     """
 
     user_metadata: Annotated[Dict[str, object], PropertyInfo(alias="userMetadata")]
-    """Arbitrary user metadata to attach to the session.
+    """Attach a flat JSON object with string values to organize and filter sessions.
 
-    To learn more about user metadata, see
-    [User Metadata](/features/sessions#user-metadata).
+    See [Session Metadata](/platform/browser/core-features/session-metadata) for
+    examples and limits.
     """
 
 

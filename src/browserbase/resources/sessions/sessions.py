@@ -170,8 +170,9 @@ class SessionsResource(SyncAPIResource):
               the Project's `defaultTimeout`. Minimum 60 seconds, maximum 21600 seconds (6
               hours).
 
-          user_metadata: Arbitrary user metadata to attach to the session. To learn more about user
-              metadata, see [User Metadata](/features/sessions#user-metadata).
+          user_metadata: Attach a flat JSON object with string values to organize and filter sessions.
+              See [Session Metadata](/platform/browser/core-features/session-metadata) for
+              examples and limits.
 
           extra_headers: Send extra headers
 
@@ -519,8 +520,9 @@ class AsyncSessionsResource(AsyncAPIResource):
               the Project's `defaultTimeout`. Minimum 60 seconds, maximum 21600 seconds (6
               hours).
 
-          user_metadata: Arbitrary user metadata to attach to the session. To learn more about user
-              metadata, see [User Metadata](/features/sessions#user-metadata).
+          user_metadata: Attach a flat JSON object with string values to organize and filter sessions.
+              See [Session Metadata](/platform/browser/core-features/session-metadata) for
+              examples and limits.
 
           extra_headers: Send extra headers
 
