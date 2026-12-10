@@ -487,7 +487,8 @@ class NavigationPoliciesResource(SyncAPIResource):
 
         Use the
         `riskPolicy` of a session to see the rules that session ran under, even after
-        you update or delete the policy. `updatedAt` is when that version was written.
+        you update or delete the policy. `updatedAt` is the time you made the change
+        that created that version.
 
         Args:
           extra_headers: Send extra headers
@@ -971,7 +972,8 @@ class AsyncNavigationPoliciesResource(AsyncAPIResource):
 
         Use the
         `riskPolicy` of a session to see the rules that session ran under, even after
-        you update or delete the policy. `updatedAt` is when that version was written.
+        you update or delete the policy. `updatedAt` is the time you made the change
+        that created that version.
 
         Args:
           extra_headers: Send extra headers
