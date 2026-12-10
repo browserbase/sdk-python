@@ -471,6 +471,43 @@ class NavigationPoliciesResource(SyncAPIResource):
             cast_to=NoneType,
         )
 
+    def retrieve_version(
+        self,
+        version: int,
+        *,
+        id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> NavigationPolicy:
+        """Retrieve a navigation policy as one of its versions left it.
+
+        Use the
+        `riskPolicy` of a session to see the rules that session ran under, even after
+        you update or delete the policy. `updatedAt` is when that version was written.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._get(
+            path_template("/v1/navigation-policies/{id}/versions/{version}", id=id, version=version),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NavigationPolicy,
+        )
+
 
 class AsyncNavigationPoliciesResource(AsyncAPIResource):
     @cached_property
@@ -918,6 +955,43 @@ class AsyncNavigationPoliciesResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
+    async def retrieve_version(
+        self,
+        version: int,
+        *,
+        id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> NavigationPolicy:
+        """Retrieve a navigation policy as one of its versions left it.
+
+        Use the
+        `riskPolicy` of a session to see the rules that session ran under, even after
+        you update or delete the policy. `updatedAt` is when that version was written.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._get(
+            path_template("/v1/navigation-policies/{id}/versions/{version}", id=id, version=version),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NavigationPolicy,
+        )
+
 
 class NavigationPoliciesResourceWithRawResponse:
     def __init__(self, navigation_policies: NavigationPoliciesResource) -> None:
@@ -937,6 +1011,9 @@ class NavigationPoliciesResourceWithRawResponse:
         )
         self.delete = to_raw_response_wrapper(
             navigation_policies.delete,
+        )
+        self.retrieve_version = to_raw_response_wrapper(
+            navigation_policies.retrieve_version,
         )
 
 
@@ -959,6 +1036,9 @@ class AsyncNavigationPoliciesResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             navigation_policies.delete,
         )
+        self.retrieve_version = async_to_raw_response_wrapper(
+            navigation_policies.retrieve_version,
+        )
 
 
 class NavigationPoliciesResourceWithStreamingResponse:
@@ -980,6 +1060,9 @@ class NavigationPoliciesResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             navigation_policies.delete,
         )
+        self.retrieve_version = to_streamed_response_wrapper(
+            navigation_policies.retrieve_version,
+        )
 
 
 class AsyncNavigationPoliciesResourceWithStreamingResponse:
@@ -1000,4 +1083,7 @@ class AsyncNavigationPoliciesResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             navigation_policies.delete,
+        )
+        self.retrieve_version = async_to_streamed_response_wrapper(
+            navigation_policies.retrieve_version,
         )
