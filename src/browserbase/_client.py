@@ -39,6 +39,7 @@ if TYPE_CHECKING:
         agents,
         labels,
         search,
+        inboxes,
         secrets,
         contexts,
         projects,
@@ -63,6 +64,7 @@ if TYPE_CHECKING:
     from .resources.certificates import CertificatesResource, AsyncCertificatesResource
     from .resources.agents.agents import AgentsResource, AsyncAgentsResource
     from .resources.static_proxies import StaticProxiesResource, AsyncStaticProxiesResource
+    from .resources.inboxes.inboxes import InboxesResource, AsyncInboxesResource
     from .resources.contexts.contexts import ContextsResource, AsyncContextsResource
     from .resources.sessions.sessions import SessionsResource, AsyncSessionsResource
     from .resources.functions.functions import FunctionsResource, AsyncFunctionsResource
@@ -227,6 +229,12 @@ class Browserbase(SyncAPIClient):
         from .resources.webhooks import WebhooksResource
 
         return WebhooksResource(self)
+
+    @cached_property
+    def inboxes(self) -> InboxesResource:
+        from .resources.inboxes import InboxesResource
+
+        return InboxesResource(self)
 
     @cached_property
     def navigation_policies(self) -> NavigationPoliciesResource:
@@ -496,6 +504,12 @@ class AsyncBrowserbase(AsyncAPIClient):
         return AsyncWebhooksResource(self)
 
     @cached_property
+    def inboxes(self) -> AsyncInboxesResource:
+        from .resources.inboxes import AsyncInboxesResource
+
+        return AsyncInboxesResource(self)
+
+    @cached_property
     def navigation_policies(self) -> AsyncNavigationPoliciesResource:
         from .resources.navigation_policies import AsyncNavigationPoliciesResource
 
@@ -705,6 +719,12 @@ class BrowserbaseWithRawResponse:
         return WebhooksResourceWithRawResponse(self._client.webhooks)
 
     @cached_property
+    def inboxes(self) -> inboxes.InboxesResourceWithRawResponse:
+        from .resources.inboxes import InboxesResourceWithRawResponse
+
+        return InboxesResourceWithRawResponse(self._client.inboxes)
+
+    @cached_property
     def navigation_policies(self) -> navigation_policies.NavigationPoliciesResourceWithRawResponse:
         from .resources.navigation_policies import NavigationPoliciesResourceWithRawResponse
 
@@ -800,6 +820,12 @@ class AsyncBrowserbaseWithRawResponse:
         from .resources.webhooks import AsyncWebhooksResourceWithRawResponse
 
         return AsyncWebhooksResourceWithRawResponse(self._client.webhooks)
+
+    @cached_property
+    def inboxes(self) -> inboxes.AsyncInboxesResourceWithRawResponse:
+        from .resources.inboxes import AsyncInboxesResourceWithRawResponse
+
+        return AsyncInboxesResourceWithRawResponse(self._client.inboxes)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.AsyncNavigationPoliciesResourceWithRawResponse:
@@ -899,6 +925,12 @@ class BrowserbaseWithStreamedResponse:
         return WebhooksResourceWithStreamingResponse(self._client.webhooks)
 
     @cached_property
+    def inboxes(self) -> inboxes.InboxesResourceWithStreamingResponse:
+        from .resources.inboxes import InboxesResourceWithStreamingResponse
+
+        return InboxesResourceWithStreamingResponse(self._client.inboxes)
+
+    @cached_property
     def navigation_policies(self) -> navigation_policies.NavigationPoliciesResourceWithStreamingResponse:
         from .resources.navigation_policies import NavigationPoliciesResourceWithStreamingResponse
 
@@ -994,6 +1026,12 @@ class AsyncBrowserbaseWithStreamedResponse:
         from .resources.webhooks import AsyncWebhooksResourceWithStreamingResponse
 
         return AsyncWebhooksResourceWithStreamingResponse(self._client.webhooks)
+
+    @cached_property
+    def inboxes(self) -> inboxes.AsyncInboxesResourceWithStreamingResponse:
+        from .resources.inboxes import AsyncInboxesResourceWithStreamingResponse
+
+        return AsyncInboxesResourceWithStreamingResponse(self._client.inboxes)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.AsyncNavigationPoliciesResourceWithStreamingResponse:

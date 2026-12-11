@@ -24,6 +24,14 @@ from .search import (
     SearchResourceWithStreamingResponse,
     AsyncSearchResourceWithStreamingResponse,
 )
+from .inboxes import (
+    InboxesResource,
+    AsyncInboxesResource,
+    InboxesResourceWithRawResponse,
+    AsyncInboxesResourceWithRawResponse,
+    InboxesResourceWithStreamingResponse,
+    AsyncInboxesResourceWithStreamingResponse,
+)
 from .secrets import (
     SecretsResource,
     AsyncSecretsResource,
@@ -206,6 +214,12 @@ __all__ = [
     "AsyncWebhooksResourceWithRawResponse",
     "WebhooksResourceWithStreamingResponse",
     "AsyncWebhooksResourceWithStreamingResponse",
+    "InboxesResource",
+    "AsyncInboxesResource",
+    "InboxesResourceWithRawResponse",
+    "AsyncInboxesResourceWithRawResponse",
+    "InboxesResourceWithStreamingResponse",
+    "AsyncInboxesResourceWithStreamingResponse",
     "NavigationPoliciesResource",
     "AsyncNavigationPoliciesResource",
     "NavigationPoliciesResourceWithRawResponse",
