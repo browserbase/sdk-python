@@ -177,6 +177,7 @@ Methods:
 - <code title="post /v1/sessions/{id}">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">update</a>(id, \*\*<a href="src/browserbase/types/session_update_params.py">params</a>) -> <a href="./src/browserbase/types/session.py">Session</a></code>
 - <code title="get /v1/sessions">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">list</a>(\*\*<a href="src/browserbase/types/session_list_params.py">params</a>) -> <a href="./src/browserbase/types/session_list_response.py">SessionListResponse</a></code>
 - <code title="get /v1/sessions/{id}/debug">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">debug</a>(id, \*\*<a href="src/browserbase/types/session_debug_params.py">params</a>) -> <a href="./src/browserbase/types/session_live_urls.py">SessionLiveURLs</a></code>
+- <code title="delete /v1/sessions/{id}/artifacts">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">delete_artifacts</a>(id) -> None</code>
 - <code title="put /v1/sessions/{id}/labels">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">set_labels</a>(id, \*\*<a href="src/browserbase/types/session_set_labels_params.py">params</a>) -> <a href="./src/browserbase/types/session_set_labels_response.py">SessionSetLabelsResponse</a></code>
 
 ## Downloads
