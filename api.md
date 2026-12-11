@@ -326,6 +326,49 @@ Methods:
 - <code title="delete /v1/webhooks/{id}">client.webhooks.<a href="./src/browserbase/resources/webhooks.py">delete</a>(id) -> None</code>
 - <code title="post /v1/webhooks/{id}/secret">client.webhooks.<a href="./src/browserbase/resources/webhooks.py">rotate_secret</a>(id, \*\*<a href="src/browserbase/types/webhook_rotate_secret_params.py">params</a>) -> <a href="./src/browserbase/types/webhook_rotate_secret_response.py">WebhookRotateSecretResponse</a></code>
 
+# Inboxes
+
+Types:
+
+```python
+from browserbase.types import Inbox, InboxListResponse
+```
+
+Methods:
+
+- <code title="post /v1/inboxes">client.inboxes.<a href="./src/browserbase/resources/inboxes/inboxes.py">create</a>(\*\*<a href="src/browserbase/types/inbox_create_params.py">params</a>) -> <a href="./src/browserbase/types/inbox.py">Inbox</a></code>
+- <code title="get /v1/inboxes/{id}">client.inboxes.<a href="./src/browserbase/resources/inboxes/inboxes.py">retrieve</a>(id) -> <a href="./src/browserbase/types/inbox.py">Inbox</a></code>
+- <code title="patch /v1/inboxes/{id}">client.inboxes.<a href="./src/browserbase/resources/inboxes/inboxes.py">update</a>(id, \*\*<a href="src/browserbase/types/inbox_update_params.py">params</a>) -> <a href="./src/browserbase/types/inbox.py">Inbox</a></code>
+- <code title="get /v1/inboxes">client.inboxes.<a href="./src/browserbase/resources/inboxes/inboxes.py">list</a>(\*\*<a href="src/browserbase/types/inbox_list_params.py">params</a>) -> <a href="./src/browserbase/types/inbox_list_response.py">InboxListResponse</a></code>
+- <code title="delete /v1/inboxes/{id}">client.inboxes.<a href="./src/browserbase/resources/inboxes/inboxes.py">delete</a>(id) -> None</code>
+
+## Messages
+
+Types:
+
+```python
+from browserbase.types.inboxes import InboxMessage, MessageListResponse
+```
+
+Methods:
+
+- <code title="get /v1/inboxes/{id}/messages">client.inboxes.messages.<a href="./src/browserbase/resources/inboxes/messages.py">list</a>(id, \*\*<a href="src/browserbase/types/inboxes/message_list_params.py">params</a>) -> <a href="./src/browserbase/types/inboxes/message_list_response.py">MessageListResponse</a></code>
+
+## Domains
+
+Types:
+
+```python
+from browserbase.types.inboxes import EmailDomain, ListedEmailDomain, DomainListResponse
+```
+
+Methods:
+
+- <code title="post /v1/inboxes/domains">client.inboxes.domains.<a href="./src/browserbase/resources/inboxes/domains.py">create</a>(\*\*<a href="src/browserbase/types/inboxes/domain_create_params.py">params</a>) -> <a href="./src/browserbase/types/inboxes/email_domain.py">EmailDomain</a></code>
+- <code title="get /v1/inboxes/domains/{id}">client.inboxes.domains.<a href="./src/browserbase/resources/inboxes/domains.py">retrieve</a>(id) -> <a href="./src/browserbase/types/inboxes/email_domain.py">EmailDomain</a></code>
+- <code title="get /v1/inboxes/domains">client.inboxes.domains.<a href="./src/browserbase/resources/inboxes/domains.py">list</a>(\*\*<a href="src/browserbase/types/inboxes/domain_list_params.py">params</a>) -> <a href="./src/browserbase/types/inboxes/domain_list_response.py">DomainListResponse</a></code>
+- <code title="post /v1/inboxes/domains/{id}/verify">client.inboxes.domains.<a href="./src/browserbase/resources/inboxes/domains.py">verify</a>(id) -> <a href="./src/browserbase/types/inboxes/email_domain.py">EmailDomain</a></code>
+
 # NavigationPolicies
 
 Types:
