@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from .inbox import Inbox as Inbox
 from .label import Label as Label
 from .secret import Secret as Secret
 from .context import Context as Context
@@ -16,7 +15,6 @@ from .static_proxy import StaticProxy as StaticProxy
 from .project_usage import ProjectUsage as ProjectUsage
 from .secrets_keypair import SecretsKeypair as SecretsKeypair
 from .agent_list_params import AgentListParams as AgentListParams
-from .inbox_list_params import InboxListParams as InboxListParams
 from .label_list_params import LabelListParams as LabelListParams
 from .navigation_policy import NavigationPolicy as NavigationPolicy
 from .search_web_params import SearchWebParams as SearchWebParams
@@ -25,9 +23,6 @@ from .secret_list_params import SecretListParams as SecretListParams
 from .agent_create_params import AgentCreateParams as AgentCreateParams
 from .agent_list_response import AgentListResponse as AgentListResponse
 from .agent_update_params import AgentUpdateParams as AgentUpdateParams
-from .inbox_create_params import InboxCreateParams as InboxCreateParams
-from .inbox_list_response import InboxListResponse as InboxListResponse
-from .inbox_update_params import InboxUpdateParams as InboxUpdateParams
 from .label_create_params import LabelCreateParams as LabelCreateParams
 from .label_list_response import LabelListResponse as LabelListResponse
 from .label_update_params import LabelUpdateParams as LabelUpdateParams

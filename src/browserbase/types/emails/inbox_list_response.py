@@ -5,7 +5,7 @@ from typing import List, Optional
 from pydantic import Field as FieldInfo
 
 from .inbox import Inbox
-from .._models import BaseModel
+from ..._models import BaseModel
 
 __all__ = ["InboxListResponse"]
 

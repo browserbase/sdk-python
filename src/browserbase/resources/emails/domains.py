@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -15,9 +15,9 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
-from ...types.inboxes import domain_list_params, domain_create_params
-from ...types.inboxes.email_domain import EmailDomain
-from ...types.inboxes.domain_list_response import DomainListResponse
+from ...types.emails import domain_list_params, domain_create_params
+from ...types.emails.email_domain import EmailDomain
+from ...types.emails.domain_list_response import DomainListResponse
 
 __all__ = ["DomainsResource", "AsyncDomainsResource"]
 
@@ -68,7 +68,7 @@ class DomainsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/v1/inboxes/domains",
+            "/v1/emails/domains",
             body=maybe_transform({"domain": domain}, domain_create_params.DomainCreateParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -100,7 +100,7 @@ class DomainsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._get(
-            path_template("/v1/inboxes/domains/{id}", id=id),
+            path_template("/v1/emails/domains/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -135,7 +135,7 @@ class DomainsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get(
-            "/v1/inboxes/domains",
+            "/v1/emails/domains",
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -150,6 +150,38 @@ class DomainsResource(SyncAPIResource):
                 ),
             ),
             cast_to=DomainListResponse,
+        )
+
+    def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._delete(
+            path_template("/v1/emails/domains/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
         )
 
     def verify(
@@ -176,7 +208,7 @@ class DomainsResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._post(
-            path_template("/v1/inboxes/domains/{id}/verify", id=id),
+            path_template("/v1/emails/domains/{id}/verify", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -230,7 +262,7 @@ class AsyncDomainsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/v1/inboxes/domains",
+            "/v1/emails/domains",
             body=await async_maybe_transform({"domain": domain}, domain_create_params.DomainCreateParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -262,7 +294,7 @@ class AsyncDomainsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._get(
-            path_template("/v1/inboxes/domains/{id}", id=id),
+            path_template("/v1/emails/domains/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -297,7 +329,7 @@ class AsyncDomainsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._get(
-            "/v1/inboxes/domains",
+            "/v1/emails/domains",
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -312,6 +344,38 @@ class AsyncDomainsResource(AsyncAPIResource):
                 ),
             ),
             cast_to=DomainListResponse,
+        )
+
+    async def delete(
+        self,
+        id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._delete(
+            path_template("/v1/emails/domains/{id}", id=id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=NoneType,
         )
 
     async def verify(
@@ -338,7 +402,7 @@ class AsyncDomainsResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._post(
-            path_template("/v1/inboxes/domains/{id}/verify", id=id),
+            path_template("/v1/emails/domains/{id}/verify", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -359,6 +423,9 @@ class DomainsResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             domains.list,
         )
+        self.delete = to_raw_response_wrapper(
+            domains.delete,
+        )
         self.verify = to_raw_response_wrapper(
             domains.verify,
         )
@@ -376,6 +443,9 @@ class AsyncDomainsResourceWithRawResponse:
         )
         self.list = async_to_raw_response_wrapper(
             domains.list,
+        )
+        self.delete = async_to_raw_response_wrapper(
+            domains.delete,
         )
         self.verify = async_to_raw_response_wrapper(
             domains.verify,
@@ -395,6 +465,9 @@ class DomainsResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             domains.list,
         )
+        self.delete = to_streamed_response_wrapper(
+            domains.delete,
+        )
         self.verify = to_streamed_response_wrapper(
             domains.verify,
         )
@@ -412,6 +485,9 @@ class AsyncDomainsResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             domains.list,
+        )
+        self.delete = async_to_streamed_response_wrapper(
+            domains.delete,
         )
         self.verify = async_to_streamed_response_wrapper(
             domains.verify,

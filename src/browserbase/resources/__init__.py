@@ -8,6 +8,14 @@ from .agents import (
     AgentsResourceWithStreamingResponse,
     AsyncAgentsResourceWithStreamingResponse,
 )
+from .emails import (
+    EmailsResource,
+    AsyncEmailsResource,
+    EmailsResourceWithRawResponse,
+    AsyncEmailsResourceWithRawResponse,
+    EmailsResourceWithStreamingResponse,
+    AsyncEmailsResourceWithStreamingResponse,
+)
 from .labels import (
     LabelsResource,
     AsyncLabelsResource,
@@ -23,14 +31,6 @@ from .search import (
     AsyncSearchResourceWithRawResponse,
     SearchResourceWithStreamingResponse,
     AsyncSearchResourceWithStreamingResponse,
-)
-from .inboxes import (
-    InboxesResource,
-    AsyncInboxesResource,
-    InboxesResourceWithRawResponse,
-    AsyncInboxesResourceWithRawResponse,
-    InboxesResourceWithStreamingResponse,
-    AsyncInboxesResourceWithStreamingResponse,
 )
 from .secrets import (
     SecretsResource,
@@ -214,12 +214,12 @@ __all__ = [
     "AsyncWebhooksResourceWithRawResponse",
     "WebhooksResourceWithStreamingResponse",
     "AsyncWebhooksResourceWithStreamingResponse",
-    "InboxesResource",
-    "AsyncInboxesResource",
-    "InboxesResourceWithRawResponse",
-    "AsyncInboxesResourceWithRawResponse",
-    "InboxesResourceWithStreamingResponse",
-    "AsyncInboxesResourceWithStreamingResponse",
+    "EmailsResource",
+    "AsyncEmailsResource",
+    "EmailsResourceWithRawResponse",
+    "AsyncEmailsResourceWithRawResponse",
+    "EmailsResourceWithStreamingResponse",
+    "AsyncEmailsResourceWithStreamingResponse",
     "NavigationPoliciesResource",
     "AsyncNavigationPoliciesResource",
     "NavigationPoliciesResourceWithRawResponse",

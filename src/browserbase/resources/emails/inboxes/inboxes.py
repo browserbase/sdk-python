@@ -6,17 +6,6 @@ from typing import Optional
 
 import httpx
 
-from ...types import inbox_list_params, inbox_create_params, inbox_update_params
-from .domains import (
-    DomainsResource,
-    AsyncDomainsResource,
-    DomainsResourceWithRawResponse,
-    AsyncDomainsResourceWithRawResponse,
-    DomainsResourceWithStreamingResponse,
-    AsyncDomainsResourceWithStreamingResponse,
-)
-from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
-from ..._utils import path_template, maybe_transform, async_maybe_transform
 from .messages import (
     MessagesResource,
     AsyncMessagesResource,
@@ -25,17 +14,20 @@ from .messages import (
     MessagesResourceWithStreamingResponse,
     AsyncMessagesResourceWithStreamingResponse,
 )
-from ..._compat import cached_property
-from ..._resource import SyncAPIResource, AsyncAPIResource
-from ..._response import (
+from ...._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
+from ...._utils import path_template, maybe_transform, async_maybe_transform
+from ...._compat import cached_property
+from ...._resource import SyncAPIResource, AsyncAPIResource
+from ...._response import (
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...types.inbox import Inbox
-from ..._base_client import make_request_options
-from ...types.inbox_list_response import InboxListResponse
+from ...._base_client import make_request_options
+from ....types.emails import inbox_list_params, inbox_create_params, inbox_update_params
+from ....types.emails.inbox import Inbox
+from ....types.emails.inbox_list_response import InboxListResponse
 
 __all__ = ["InboxesResource", "AsyncInboxesResource"]
 
@@ -44,10 +36,6 @@ class InboxesResource(SyncAPIResource):
     @cached_property
     def messages(self) -> MessagesResource:
         return MessagesResource(self._client)
-
-    @cached_property
-    def domains(self) -> DomainsResource:
-        return DomainsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> InboxesResourceWithRawResponse:
@@ -97,7 +85,7 @@ class InboxesResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._post(
-            "/v1/inboxes",
+            "/v1/emails/inboxes",
             body=maybe_transform(
                 {
                     "address": address,
@@ -135,7 +123,7 @@ class InboxesResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._get(
-            path_template("/v1/inboxes/{id}", id=id),
+            path_template("/v1/emails/inboxes/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -169,7 +157,7 @@ class InboxesResource(SyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return self._patch(
-            path_template("/v1/inboxes/{id}", id=id),
+            path_template("/v1/emails/inboxes/{id}", id=id),
             body=maybe_transform({"name": name}, inbox_update_params.InboxUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -205,7 +193,7 @@ class InboxesResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get(
-            "/v1/inboxes",
+            "/v1/emails/inboxes",
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -247,7 +235,7 @@ class InboxesResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._delete(
-            path_template("/v1/inboxes/{id}", id=id),
+            path_template("/v1/emails/inboxes/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -259,10 +247,6 @@ class AsyncInboxesResource(AsyncAPIResource):
     @cached_property
     def messages(self) -> AsyncMessagesResource:
         return AsyncMessagesResource(self._client)
-
-    @cached_property
-    def domains(self) -> AsyncDomainsResource:
-        return AsyncDomainsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncInboxesResourceWithRawResponse:
@@ -312,7 +296,7 @@ class AsyncInboxesResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._post(
-            "/v1/inboxes",
+            "/v1/emails/inboxes",
             body=await async_maybe_transform(
                 {
                     "address": address,
@@ -350,7 +334,7 @@ class AsyncInboxesResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._get(
-            path_template("/v1/inboxes/{id}", id=id),
+            path_template("/v1/emails/inboxes/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -384,7 +368,7 @@ class AsyncInboxesResource(AsyncAPIResource):
         if not id:
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         return await self._patch(
-            path_template("/v1/inboxes/{id}", id=id),
+            path_template("/v1/emails/inboxes/{id}", id=id),
             body=await async_maybe_transform({"name": name}, inbox_update_params.InboxUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
@@ -420,7 +404,7 @@ class AsyncInboxesResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._get(
-            "/v1/inboxes",
+            "/v1/emails/inboxes",
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -462,7 +446,7 @@ class AsyncInboxesResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._delete(
-            path_template("/v1/inboxes/{id}", id=id),
+            path_template("/v1/emails/inboxes/{id}", id=id),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -494,10 +478,6 @@ class InboxesResourceWithRawResponse:
     def messages(self) -> MessagesResourceWithRawResponse:
         return MessagesResourceWithRawResponse(self._inboxes.messages)
 
-    @cached_property
-    def domains(self) -> DomainsResourceWithRawResponse:
-        return DomainsResourceWithRawResponse(self._inboxes.domains)
-
 
 class AsyncInboxesResourceWithRawResponse:
     def __init__(self, inboxes: AsyncInboxesResource) -> None:
@@ -522,10 +502,6 @@ class AsyncInboxesResourceWithRawResponse:
     @cached_property
     def messages(self) -> AsyncMessagesResourceWithRawResponse:
         return AsyncMessagesResourceWithRawResponse(self._inboxes.messages)
-
-    @cached_property
-    def domains(self) -> AsyncDomainsResourceWithRawResponse:
-        return AsyncDomainsResourceWithRawResponse(self._inboxes.domains)
 
 
 class InboxesResourceWithStreamingResponse:
@@ -552,10 +528,6 @@ class InboxesResourceWithStreamingResponse:
     def messages(self) -> MessagesResourceWithStreamingResponse:
         return MessagesResourceWithStreamingResponse(self._inboxes.messages)
 
-    @cached_property
-    def domains(self) -> DomainsResourceWithStreamingResponse:
-        return DomainsResourceWithStreamingResponse(self._inboxes.domains)
-
 
 class AsyncInboxesResourceWithStreamingResponse:
     def __init__(self, inboxes: AsyncInboxesResource) -> None:
@@ -580,7 +552,3 @@ class AsyncInboxesResourceWithStreamingResponse:
     @cached_property
     def messages(self) -> AsyncMessagesResourceWithStreamingResponse:
         return AsyncMessagesResourceWithStreamingResponse(self._inboxes.messages)
-
-    @cached_property
-    def domains(self) -> AsyncDomainsResourceWithStreamingResponse:
-        return AsyncDomainsResourceWithStreamingResponse(self._inboxes.domains)

@@ -37,9 +37,9 @@ from ._base_client import (
 if TYPE_CHECKING:
     from .resources import (
         agents,
+        emails,
         labels,
         search,
-        inboxes,
         secrets,
         contexts,
         projects,
@@ -63,8 +63,8 @@ if TYPE_CHECKING:
     from .resources.extensions import ExtensionsResource, AsyncExtensionsResource
     from .resources.certificates import CertificatesResource, AsyncCertificatesResource
     from .resources.agents.agents import AgentsResource, AsyncAgentsResource
+    from .resources.emails.emails import EmailsResource, AsyncEmailsResource
     from .resources.static_proxies import StaticProxiesResource, AsyncStaticProxiesResource
-    from .resources.inboxes.inboxes import InboxesResource, AsyncInboxesResource
     from .resources.contexts.contexts import ContextsResource, AsyncContextsResource
     from .resources.sessions.sessions import SessionsResource, AsyncSessionsResource
     from .resources.functions.functions import FunctionsResource, AsyncFunctionsResource
@@ -231,10 +231,10 @@ class Browserbase(SyncAPIClient):
         return WebhooksResource(self)
 
     @cached_property
-    def inboxes(self) -> InboxesResource:
-        from .resources.inboxes import InboxesResource
+    def emails(self) -> EmailsResource:
+        from .resources.emails import EmailsResource
 
-        return InboxesResource(self)
+        return EmailsResource(self)
 
     @cached_property
     def navigation_policies(self) -> NavigationPoliciesResource:
@@ -504,10 +504,10 @@ class AsyncBrowserbase(AsyncAPIClient):
         return AsyncWebhooksResource(self)
 
     @cached_property
-    def inboxes(self) -> AsyncInboxesResource:
-        from .resources.inboxes import AsyncInboxesResource
+    def emails(self) -> AsyncEmailsResource:
+        from .resources.emails import AsyncEmailsResource
 
-        return AsyncInboxesResource(self)
+        return AsyncEmailsResource(self)
 
     @cached_property
     def navigation_policies(self) -> AsyncNavigationPoliciesResource:
@@ -719,10 +719,10 @@ class BrowserbaseWithRawResponse:
         return WebhooksResourceWithRawResponse(self._client.webhooks)
 
     @cached_property
-    def inboxes(self) -> inboxes.InboxesResourceWithRawResponse:
-        from .resources.inboxes import InboxesResourceWithRawResponse
+    def emails(self) -> emails.EmailsResourceWithRawResponse:
+        from .resources.emails import EmailsResourceWithRawResponse
 
-        return InboxesResourceWithRawResponse(self._client.inboxes)
+        return EmailsResourceWithRawResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.NavigationPoliciesResourceWithRawResponse:
@@ -822,10 +822,10 @@ class AsyncBrowserbaseWithRawResponse:
         return AsyncWebhooksResourceWithRawResponse(self._client.webhooks)
 
     @cached_property
-    def inboxes(self) -> inboxes.AsyncInboxesResourceWithRawResponse:
-        from .resources.inboxes import AsyncInboxesResourceWithRawResponse
+    def emails(self) -> emails.AsyncEmailsResourceWithRawResponse:
+        from .resources.emails import AsyncEmailsResourceWithRawResponse
 
-        return AsyncInboxesResourceWithRawResponse(self._client.inboxes)
+        return AsyncEmailsResourceWithRawResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.AsyncNavigationPoliciesResourceWithRawResponse:
@@ -925,10 +925,10 @@ class BrowserbaseWithStreamedResponse:
         return WebhooksResourceWithStreamingResponse(self._client.webhooks)
 
     @cached_property
-    def inboxes(self) -> inboxes.InboxesResourceWithStreamingResponse:
-        from .resources.inboxes import InboxesResourceWithStreamingResponse
+    def emails(self) -> emails.EmailsResourceWithStreamingResponse:
+        from .resources.emails import EmailsResourceWithStreamingResponse
 
-        return InboxesResourceWithStreamingResponse(self._client.inboxes)
+        return EmailsResourceWithStreamingResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.NavigationPoliciesResourceWithStreamingResponse:
@@ -1028,10 +1028,10 @@ class AsyncBrowserbaseWithStreamedResponse:
         return AsyncWebhooksResourceWithStreamingResponse(self._client.webhooks)
 
     @cached_property
-    def inboxes(self) -> inboxes.AsyncInboxesResourceWithStreamingResponse:
-        from .resources.inboxes import AsyncInboxesResourceWithStreamingResponse
+    def emails(self) -> emails.AsyncEmailsResourceWithStreamingResponse:
+        from .resources.emails import AsyncEmailsResourceWithStreamingResponse
 
-        return AsyncInboxesResourceWithStreamingResponse(self._client.inboxes)
+        return AsyncEmailsResourceWithStreamingResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.AsyncNavigationPoliciesResourceWithStreamingResponse:

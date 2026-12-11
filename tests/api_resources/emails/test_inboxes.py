@@ -9,7 +9,10 @@ import pytest
 
 from browserbase import Browserbase, AsyncBrowserbase
 from tests.utils import assert_matches_type
-from browserbase.types import Inbox, InboxListResponse
+from browserbase.types.emails import (
+    Inbox,
+    InboxListResponse,
+)
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -19,14 +22,14 @@ class TestInboxes:
 
     @parametrize
     def test_method_create(self, client: Browserbase) -> None:
-        inbox = client.inboxes.create(
+        inbox = client.emails.inboxes.create(
             address="dev@stainless.com",
         )
         assert_matches_type(Inbox, inbox, path=["response"])
 
     @parametrize
     def test_method_create_with_all_params(self, client: Browserbase) -> None:
-        inbox = client.inboxes.create(
+        inbox = client.emails.inboxes.create(
             address="dev@stainless.com",
             name="x",
         )
@@ -34,7 +37,7 @@ class TestInboxes:
 
     @parametrize
     def test_raw_response_create(self, client: Browserbase) -> None:
-        response = client.inboxes.with_raw_response.create(
+        response = client.emails.inboxes.with_raw_response.create(
             address="dev@stainless.com",
         )
 
@@ -45,7 +48,7 @@ class TestInboxes:
 
     @parametrize
     def test_streaming_response_create(self, client: Browserbase) -> None:
-        with client.inboxes.with_streaming_response.create(
+        with client.emails.inboxes.with_streaming_response.create(
             address="dev@stainless.com",
         ) as response:
             assert not response.is_closed
@@ -58,14 +61,14 @@ class TestInboxes:
 
     @parametrize
     def test_method_retrieve(self, client: Browserbase) -> None:
-        inbox = client.inboxes.retrieve(
+        inbox = client.emails.inboxes.retrieve(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
         assert_matches_type(Inbox, inbox, path=["response"])
 
     @parametrize
     def test_raw_response_retrieve(self, client: Browserbase) -> None:
-        response = client.inboxes.with_raw_response.retrieve(
+        response = client.emails.inboxes.with_raw_response.retrieve(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
 
@@ -76,7 +79,7 @@ class TestInboxes:
 
     @parametrize
     def test_streaming_response_retrieve(self, client: Browserbase) -> None:
-        with client.inboxes.with_streaming_response.retrieve(
+        with client.emails.inboxes.with_streaming_response.retrieve(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         ) as response:
             assert not response.is_closed
@@ -90,13 +93,13 @@ class TestInboxes:
     @parametrize
     def test_path_params_retrieve(self, client: Browserbase) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            client.inboxes.with_raw_response.retrieve(
+            client.emails.inboxes.with_raw_response.retrieve(
                 "",
             )
 
     @parametrize
     def test_method_update(self, client: Browserbase) -> None:
-        inbox = client.inboxes.update(
+        inbox = client.emails.inboxes.update(
             id="E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
             name="x",
         )
@@ -104,7 +107,7 @@ class TestInboxes:
 
     @parametrize
     def test_raw_response_update(self, client: Browserbase) -> None:
-        response = client.inboxes.with_raw_response.update(
+        response = client.emails.inboxes.with_raw_response.update(
             id="E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
             name="x",
         )
@@ -116,7 +119,7 @@ class TestInboxes:
 
     @parametrize
     def test_streaming_response_update(self, client: Browserbase) -> None:
-        with client.inboxes.with_streaming_response.update(
+        with client.emails.inboxes.with_streaming_response.update(
             id="E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
             name="x",
         ) as response:
@@ -131,19 +134,19 @@ class TestInboxes:
     @parametrize
     def test_path_params_update(self, client: Browserbase) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            client.inboxes.with_raw_response.update(
+            client.emails.inboxes.with_raw_response.update(
                 id="",
                 name="x",
             )
 
     @parametrize
     def test_method_list(self, client: Browserbase) -> None:
-        inbox = client.inboxes.list()
+        inbox = client.emails.inboxes.list()
         assert_matches_type(InboxListResponse, inbox, path=["response"])
 
     @parametrize
     def test_method_list_with_all_params(self, client: Browserbase) -> None:
-        inbox = client.inboxes.list(
+        inbox = client.emails.inboxes.list(
             cursor="x",
             limit=1,
         )
@@ -151,7 +154,7 @@ class TestInboxes:
 
     @parametrize
     def test_raw_response_list(self, client: Browserbase) -> None:
-        response = client.inboxes.with_raw_response.list()
+        response = client.emails.inboxes.with_raw_response.list()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -160,7 +163,7 @@ class TestInboxes:
 
     @parametrize
     def test_streaming_response_list(self, client: Browserbase) -> None:
-        with client.inboxes.with_streaming_response.list() as response:
+        with client.emails.inboxes.with_streaming_response.list() as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
@@ -171,14 +174,14 @@ class TestInboxes:
 
     @parametrize
     def test_method_delete(self, client: Browserbase) -> None:
-        inbox = client.inboxes.delete(
+        inbox = client.emails.inboxes.delete(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
         assert inbox is None
 
     @parametrize
     def test_raw_response_delete(self, client: Browserbase) -> None:
-        response = client.inboxes.with_raw_response.delete(
+        response = client.emails.inboxes.with_raw_response.delete(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
 
@@ -189,7 +192,7 @@ class TestInboxes:
 
     @parametrize
     def test_streaming_response_delete(self, client: Browserbase) -> None:
-        with client.inboxes.with_streaming_response.delete(
+        with client.emails.inboxes.with_streaming_response.delete(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         ) as response:
             assert not response.is_closed
@@ -203,7 +206,7 @@ class TestInboxes:
     @parametrize
     def test_path_params_delete(self, client: Browserbase) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            client.inboxes.with_raw_response.delete(
+            client.emails.inboxes.with_raw_response.delete(
                 "",
             )
 
@@ -215,14 +218,14 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_method_create(self, async_client: AsyncBrowserbase) -> None:
-        inbox = await async_client.inboxes.create(
+        inbox = await async_client.emails.inboxes.create(
             address="dev@stainless.com",
         )
         assert_matches_type(Inbox, inbox, path=["response"])
 
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncBrowserbase) -> None:
-        inbox = await async_client.inboxes.create(
+        inbox = await async_client.emails.inboxes.create(
             address="dev@stainless.com",
             name="x",
         )
@@ -230,7 +233,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncBrowserbase) -> None:
-        response = await async_client.inboxes.with_raw_response.create(
+        response = await async_client.emails.inboxes.with_raw_response.create(
             address="dev@stainless.com",
         )
 
@@ -241,7 +244,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_streaming_response_create(self, async_client: AsyncBrowserbase) -> None:
-        async with async_client.inboxes.with_streaming_response.create(
+        async with async_client.emails.inboxes.with_streaming_response.create(
             address="dev@stainless.com",
         ) as response:
             assert not response.is_closed
@@ -254,14 +257,14 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_method_retrieve(self, async_client: AsyncBrowserbase) -> None:
-        inbox = await async_client.inboxes.retrieve(
+        inbox = await async_client.emails.inboxes.retrieve(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
         assert_matches_type(Inbox, inbox, path=["response"])
 
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncBrowserbase) -> None:
-        response = await async_client.inboxes.with_raw_response.retrieve(
+        response = await async_client.emails.inboxes.with_raw_response.retrieve(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
 
@@ -272,7 +275,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_streaming_response_retrieve(self, async_client: AsyncBrowserbase) -> None:
-        async with async_client.inboxes.with_streaming_response.retrieve(
+        async with async_client.emails.inboxes.with_streaming_response.retrieve(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         ) as response:
             assert not response.is_closed
@@ -286,13 +289,13 @@ class TestAsyncInboxes:
     @parametrize
     async def test_path_params_retrieve(self, async_client: AsyncBrowserbase) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            await async_client.inboxes.with_raw_response.retrieve(
+            await async_client.emails.inboxes.with_raw_response.retrieve(
                 "",
             )
 
     @parametrize
     async def test_method_update(self, async_client: AsyncBrowserbase) -> None:
-        inbox = await async_client.inboxes.update(
+        inbox = await async_client.emails.inboxes.update(
             id="E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
             name="x",
         )
@@ -300,7 +303,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncBrowserbase) -> None:
-        response = await async_client.inboxes.with_raw_response.update(
+        response = await async_client.emails.inboxes.with_raw_response.update(
             id="E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
             name="x",
         )
@@ -312,7 +315,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_streaming_response_update(self, async_client: AsyncBrowserbase) -> None:
-        async with async_client.inboxes.with_streaming_response.update(
+        async with async_client.emails.inboxes.with_streaming_response.update(
             id="E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
             name="x",
         ) as response:
@@ -327,19 +330,19 @@ class TestAsyncInboxes:
     @parametrize
     async def test_path_params_update(self, async_client: AsyncBrowserbase) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            await async_client.inboxes.with_raw_response.update(
+            await async_client.emails.inboxes.with_raw_response.update(
                 id="",
                 name="x",
             )
 
     @parametrize
     async def test_method_list(self, async_client: AsyncBrowserbase) -> None:
-        inbox = await async_client.inboxes.list()
+        inbox = await async_client.emails.inboxes.list()
         assert_matches_type(InboxListResponse, inbox, path=["response"])
 
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncBrowserbase) -> None:
-        inbox = await async_client.inboxes.list(
+        inbox = await async_client.emails.inboxes.list(
             cursor="x",
             limit=1,
         )
@@ -347,7 +350,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncBrowserbase) -> None:
-        response = await async_client.inboxes.with_raw_response.list()
+        response = await async_client.emails.inboxes.with_raw_response.list()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -356,7 +359,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_streaming_response_list(self, async_client: AsyncBrowserbase) -> None:
-        async with async_client.inboxes.with_streaming_response.list() as response:
+        async with async_client.emails.inboxes.with_streaming_response.list() as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
@@ -367,14 +370,14 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_method_delete(self, async_client: AsyncBrowserbase) -> None:
-        inbox = await async_client.inboxes.delete(
+        inbox = await async_client.emails.inboxes.delete(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
         assert inbox is None
 
     @parametrize
     async def test_raw_response_delete(self, async_client: AsyncBrowserbase) -> None:
-        response = await async_client.inboxes.with_raw_response.delete(
+        response = await async_client.emails.inboxes.with_raw_response.delete(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         )
 
@@ -385,7 +388,7 @@ class TestAsyncInboxes:
 
     @parametrize
     async def test_streaming_response_delete(self, async_client: AsyncBrowserbase) -> None:
-        async with async_client.inboxes.with_streaming_response.delete(
+        async with async_client.emails.inboxes.with_streaming_response.delete(
             "E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc",
         ) as response:
             assert not response.is_closed
@@ -399,6 +402,6 @@ class TestAsyncInboxes:
     @parametrize
     async def test_path_params_delete(self, async_client: AsyncBrowserbase) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
-            await async_client.inboxes.with_raw_response.delete(
+            await async_client.emails.inboxes.with_raw_response.delete(
                 "",
             )
