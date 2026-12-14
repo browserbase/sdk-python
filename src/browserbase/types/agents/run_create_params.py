@@ -167,6 +167,20 @@ class BrowserSettings(TypedDict, total=False):
     domain.
     """
 
+    captcha_image_selector: Annotated[str, PropertyInfo(alias="captchaImageSelector")]
+    """CSS selector for a custom image CAPTCHA the session should solve.
+
+    Set it with `captchaInputSelector`. See
+    [Custom CAPTCHA solving](/platform/identity/captcha-solving#custom-captcha-solving).
+    """
+
+    captcha_input_selector: Annotated[str, PropertyInfo(alias="captchaInputSelector")]
+    """CSS selector for the input that receives the solved custom image CAPTCHA.
+
+    Set it with `captchaImageSelector`. See
+    [Custom CAPTCHA solving](/platform/identity/captcha-solving#custom-captcha-solving).
+    """
+
     context: BrowserSettingsContext
 
     ignore_certificate_errors: Annotated[bool, PropertyInfo(alias="ignoreCertificateErrors")]
