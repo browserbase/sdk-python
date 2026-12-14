@@ -22,4 +22,7 @@ class MessageListParams(TypedDict, total=False):
     """Maximum number of results to return."""
 
     stored_after: Annotated[Union[str, datetime], PropertyInfo(alias="storedAfter", format="iso8601")]
-    """Return only messages stored strictly after this RFC 3339 time."""
+    """
+    Return only messages stored strictly after this time, such as the newest
+    `storedAt` you have seen.
+    """

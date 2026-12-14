@@ -66,7 +66,8 @@ class MessagesResource(SyncAPIResource):
 
           limit: Maximum number of results to return.
 
-          stored_after: Return only messages stored strictly after this RFC 3339 time.
+          stored_after: Return only messages stored strictly after this time, such as the newest
+              `storedAt` you have seen.
 
           extra_headers: Send extra headers
 
@@ -140,7 +141,8 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           limit: Maximum number of results to return.
 
-          stored_after: Return only messages stored strictly after this RFC 3339 time.
+          stored_after: Return only messages stored strictly after this time, such as the newest
+              `storedAt` you have seen.
 
           extra_headers: Send extra headers
 

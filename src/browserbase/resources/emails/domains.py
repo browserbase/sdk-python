@@ -56,8 +56,8 @@ class DomainsResource(SyncAPIResource):
         """Args:
           domain: The domain to connect, such as `agents.example.com`.
 
-        It must not be a public
-              suffix, such as `com` or `co.uk`.
+        A domain or subdomain you
+              own works; a public suffix on its own, such as `com` or `co.uk`, does not.
 
           extra_headers: Send extra headers
 
@@ -250,8 +250,8 @@ class AsyncDomainsResource(AsyncAPIResource):
         """Args:
           domain: The domain to connect, such as `agents.example.com`.
 
-        It must not be a public
-              suffix, such as `com` or `co.uk`.
+        A domain or subdomain you
+              own works; a public suffix on its own, such as `com` or `co.uk`, does not.
 
           extra_headers: Send extra headers
 
