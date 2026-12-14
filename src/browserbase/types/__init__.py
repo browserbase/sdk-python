@@ -11,6 +11,7 @@ from .webhook import Webhook as Webhook
 from .download import Download as Download
 from .extension import Extension as Extension
 from .certificate import Certificate as Certificate
+from .static_proxy import StaticProxy as StaticProxy
 from .project_usage import ProjectUsage as ProjectUsage
 from .secrets_keypair import SecretsKeypair as SecretsKeypair
 from .agent_list_params import AgentListParams as AgentListParams
@@ -51,11 +52,13 @@ from .fetch_api_create_params import FetchAPICreateParams as FetchAPICreateParam
 from .session_create_response import SessionCreateResponse as SessionCreateResponse
 from .session_retrieve_params import SessionRetrieveParams as SessionRetrieveParams
 from .webhook_create_response import WebhookCreateResponse as WebhookCreateResponse
+from .static_proxy_list_params import StaticProxyListParams as StaticProxyListParams
 from .certificate_create_params import CertificateCreateParams as CertificateCreateParams
 from .certificate_list_response import CertificateListResponse as CertificateListResponse
 from .fetch_api_create_response import FetchAPICreateResponse as FetchAPICreateResponse
 from .session_retrieve_response import SessionRetrieveResponse as SessionRetrieveResponse
 from .session_set_labels_params import SessionSetLabelsParams as SessionSetLabelsParams
+from .static_proxy_list_response import StaticProxyListResponse as StaticProxyListResponse
 from .session_set_labels_response import SessionSetLabelsResponse as SessionSetLabelsResponse
 from .webhook_rotate_secret_params import WebhookRotateSecretParams as WebhookRotateSecretParams
 from .webhook_rotate_secret_response import WebhookRotateSecretResponse as WebhookRotateSecretResponse
