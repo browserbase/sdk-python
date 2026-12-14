@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.30.0](https://github.com/browserbase/sdk-python/compare/v1.29.0...v1.30.0) (2026-12-11)
+
+
+### Features
+
+* **sessions:** Delete a finished session’s recording artifacts and CDP logs with `sessions.delete_artifacts(id)`. ([dea679f](https://github.com/browserbase/sdk-python/commit/dea679fc43eda9ef9f8b7ce083646b6f1a2aaf8e))
+* **api:** Add public Function delete and recover routes ([3839580](https://github.com/browserbase/sdk-python/commit/383958035f0d8553a84657878a2d08ec60b38f86))
+* **api:** Add public static proxy retrieval ([6bb1ca9](https://github.com/browserbase/sdk-python/commit/6bb1ca97b6eb42eed1adfadcb1d278624fe4651d))
+* **api:** session responses return the navigation policy the session ran under ([b5af6f0](https://github.com/browserbase/sdk-python/commit/b5af6f0c2ee010e1bcf111ac8de8bc1b82b4299c))
+* **api:** Webhook event types: x-public flag; register emails.messages.received (internal) ([cdcb785](https://github.com/browserbase/sdk-python/commit/cdcb7853240b1966ac7d3090ea19b541397af0b2))
+
+
+### Bug Fixes
+
+* **api:** session responses do not return riskPolicyId yet (reverts [#16923](https://github.com/browserbase/sdk-python/issues/16923)) ([71475b6](https://github.com/browserbase/sdk-python/commit/71475b60cf05dd4dba690449528ad1ccbe290794))
+
 ## [1.29.0](https://github.com/browserbase/sdk-python/compare/v1.28.0...v1.29.0) (2026-12-01)
 
 

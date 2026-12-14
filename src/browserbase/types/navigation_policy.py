@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import List, Optional
+from typing import List
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -172,7 +172,7 @@ class NavigationPolicy(BaseModel):
 
     updated_at: datetime = FieldInfo(alias="updatedAt")
 
-    version: Optional[int] = None
+    version: int
     """
     Counts the policy's contents: 1 when you create it, one more each time you
     update it. A session records the version it ran under, which you can read back
