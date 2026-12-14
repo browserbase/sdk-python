@@ -37,6 +37,8 @@ class TestRuns:
             agent_id="agentId",
             browser_settings={
                 "allowed_domains": ["string"],
+                "captcha_image_selector": "captchaImageSelector",
+                "captcha_input_selector": "captchaInputSelector",
                 "context": {
                     "id": "id",
                     "persist": True,
@@ -237,6 +239,8 @@ class TestAsyncRuns:
             agent_id="agentId",
             browser_settings={
                 "allowed_domains": ["string"],
+                "captcha_image_selector": "captchaImageSelector",
+                "captcha_input_selector": "captchaInputSelector",
                 "context": {
                     "id": "id",
                     "persist": True,
