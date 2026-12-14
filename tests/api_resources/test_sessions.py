@@ -284,6 +284,44 @@ class TestSessions:
             )
 
     @parametrize
+    def test_method_delete_artifacts(self, client: Browserbase) -> None:
+        session = client.sessions.delete_artifacts(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert session is None
+
+    @parametrize
+    def test_raw_response_delete_artifacts(self, client: Browserbase) -> None:
+        response = client.sessions.with_raw_response.delete_artifacts(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        session = response.parse()
+        assert session is None
+
+    @parametrize
+    def test_streaming_response_delete_artifacts(self, client: Browserbase) -> None:
+        with client.sessions.with_streaming_response.delete_artifacts(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            session = response.parse()
+            assert session is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_delete_artifacts(self, client: Browserbase) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.sessions.with_raw_response.delete_artifacts(
+                "",
+            )
+
+    @parametrize
     def test_method_set_labels(self, client: Browserbase) -> None:
         session = client.sessions.set_labels(
             id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -588,6 +626,44 @@ class TestAsyncSessions:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.sessions.with_raw_response.debug(
                 id="",
+            )
+
+    @parametrize
+    async def test_method_delete_artifacts(self, async_client: AsyncBrowserbase) -> None:
+        session = await async_client.sessions.delete_artifacts(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert session is None
+
+    @parametrize
+    async def test_raw_response_delete_artifacts(self, async_client: AsyncBrowserbase) -> None:
+        response = await async_client.sessions.with_raw_response.delete_artifacts(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        session = await response.parse()
+        assert session is None
+
+    @parametrize
+    async def test_streaming_response_delete_artifacts(self, async_client: AsyncBrowserbase) -> None:
+        async with async_client.sessions.with_streaming_response.delete_artifacts(
+            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            session = await response.parse()
+            assert session is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_delete_artifacts(self, async_client: AsyncBrowserbase) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.sessions.with_raw_response.delete_artifacts(
+                "",
             )
 
     @parametrize
