@@ -37,7 +37,6 @@ from ._base_client import (
 if TYPE_CHECKING:
     from .resources import (
         agents,
-        emails,
         labels,
         search,
         secrets,
@@ -50,7 +49,6 @@ if TYPE_CHECKING:
         functions,
         extensions,
         certificates,
-        static_proxies,
         navigation_policies,
     )
     from .resources.labels import LabelsResource, AsyncLabelsResource
@@ -63,8 +61,6 @@ if TYPE_CHECKING:
     from .resources.extensions import ExtensionsResource, AsyncExtensionsResource
     from .resources.certificates import CertificatesResource, AsyncCertificatesResource
     from .resources.agents.agents import AgentsResource, AsyncAgentsResource
-    from .resources.emails.emails import EmailsResource, AsyncEmailsResource
-    from .resources.static_proxies import StaticProxiesResource, AsyncStaticProxiesResource
     from .resources.contexts.contexts import ContextsResource, AsyncContextsResource
     from .resources.sessions.sessions import SessionsResource, AsyncSessionsResource
     from .resources.functions.functions import FunctionsResource, AsyncFunctionsResource
@@ -207,12 +203,6 @@ class Browserbase(SyncAPIClient):
         return SecretsResource(self)
 
     @cached_property
-    def static_proxies(self) -> StaticProxiesResource:
-        from .resources.static_proxies import StaticProxiesResource
-
-        return StaticProxiesResource(self)
-
-    @cached_property
     def sessions(self) -> SessionsResource:
         from .resources.sessions import SessionsResource
 
@@ -229,12 +219,6 @@ class Browserbase(SyncAPIClient):
         from .resources.webhooks import WebhooksResource
 
         return WebhooksResource(self)
-
-    @cached_property
-    def emails(self) -> EmailsResource:
-        from .resources.emails import EmailsResource
-
-        return EmailsResource(self)
 
     @cached_property
     def navigation_policies(self) -> NavigationPoliciesResource:
@@ -480,12 +464,6 @@ class AsyncBrowserbase(AsyncAPIClient):
         return AsyncSecretsResource(self)
 
     @cached_property
-    def static_proxies(self) -> AsyncStaticProxiesResource:
-        from .resources.static_proxies import AsyncStaticProxiesResource
-
-        return AsyncStaticProxiesResource(self)
-
-    @cached_property
     def sessions(self) -> AsyncSessionsResource:
         from .resources.sessions import AsyncSessionsResource
 
@@ -502,12 +480,6 @@ class AsyncBrowserbase(AsyncAPIClient):
         from .resources.webhooks import AsyncWebhooksResource
 
         return AsyncWebhooksResource(self)
-
-    @cached_property
-    def emails(self) -> AsyncEmailsResource:
-        from .resources.emails import AsyncEmailsResource
-
-        return AsyncEmailsResource(self)
 
     @cached_property
     def navigation_policies(self) -> AsyncNavigationPoliciesResource:
@@ -695,12 +667,6 @@ class BrowserbaseWithRawResponse:
         return SecretsResourceWithRawResponse(self._client.secrets)
 
     @cached_property
-    def static_proxies(self) -> static_proxies.StaticProxiesResourceWithRawResponse:
-        from .resources.static_proxies import StaticProxiesResourceWithRawResponse
-
-        return StaticProxiesResourceWithRawResponse(self._client.static_proxies)
-
-    @cached_property
     def sessions(self) -> sessions.SessionsResourceWithRawResponse:
         from .resources.sessions import SessionsResourceWithRawResponse
 
@@ -717,12 +683,6 @@ class BrowserbaseWithRawResponse:
         from .resources.webhooks import WebhooksResourceWithRawResponse
 
         return WebhooksResourceWithRawResponse(self._client.webhooks)
-
-    @cached_property
-    def emails(self) -> emails.EmailsResourceWithRawResponse:
-        from .resources.emails import EmailsResourceWithRawResponse
-
-        return EmailsResourceWithRawResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.NavigationPoliciesResourceWithRawResponse:
@@ -798,12 +758,6 @@ class AsyncBrowserbaseWithRawResponse:
         return AsyncSecretsResourceWithRawResponse(self._client.secrets)
 
     @cached_property
-    def static_proxies(self) -> static_proxies.AsyncStaticProxiesResourceWithRawResponse:
-        from .resources.static_proxies import AsyncStaticProxiesResourceWithRawResponse
-
-        return AsyncStaticProxiesResourceWithRawResponse(self._client.static_proxies)
-
-    @cached_property
     def sessions(self) -> sessions.AsyncSessionsResourceWithRawResponse:
         from .resources.sessions import AsyncSessionsResourceWithRawResponse
 
@@ -820,12 +774,6 @@ class AsyncBrowserbaseWithRawResponse:
         from .resources.webhooks import AsyncWebhooksResourceWithRawResponse
 
         return AsyncWebhooksResourceWithRawResponse(self._client.webhooks)
-
-    @cached_property
-    def emails(self) -> emails.AsyncEmailsResourceWithRawResponse:
-        from .resources.emails import AsyncEmailsResourceWithRawResponse
-
-        return AsyncEmailsResourceWithRawResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.AsyncNavigationPoliciesResourceWithRawResponse:
@@ -901,12 +849,6 @@ class BrowserbaseWithStreamedResponse:
         return SecretsResourceWithStreamingResponse(self._client.secrets)
 
     @cached_property
-    def static_proxies(self) -> static_proxies.StaticProxiesResourceWithStreamingResponse:
-        from .resources.static_proxies import StaticProxiesResourceWithStreamingResponse
-
-        return StaticProxiesResourceWithStreamingResponse(self._client.static_proxies)
-
-    @cached_property
     def sessions(self) -> sessions.SessionsResourceWithStreamingResponse:
         from .resources.sessions import SessionsResourceWithStreamingResponse
 
@@ -923,12 +865,6 @@ class BrowserbaseWithStreamedResponse:
         from .resources.webhooks import WebhooksResourceWithStreamingResponse
 
         return WebhooksResourceWithStreamingResponse(self._client.webhooks)
-
-    @cached_property
-    def emails(self) -> emails.EmailsResourceWithStreamingResponse:
-        from .resources.emails import EmailsResourceWithStreamingResponse
-
-        return EmailsResourceWithStreamingResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.NavigationPoliciesResourceWithStreamingResponse:
@@ -1004,12 +940,6 @@ class AsyncBrowserbaseWithStreamedResponse:
         return AsyncSecretsResourceWithStreamingResponse(self._client.secrets)
 
     @cached_property
-    def static_proxies(self) -> static_proxies.AsyncStaticProxiesResourceWithStreamingResponse:
-        from .resources.static_proxies import AsyncStaticProxiesResourceWithStreamingResponse
-
-        return AsyncStaticProxiesResourceWithStreamingResponse(self._client.static_proxies)
-
-    @cached_property
     def sessions(self) -> sessions.AsyncSessionsResourceWithStreamingResponse:
         from .resources.sessions import AsyncSessionsResourceWithStreamingResponse
 
@@ -1026,12 +956,6 @@ class AsyncBrowserbaseWithStreamedResponse:
         from .resources.webhooks import AsyncWebhooksResourceWithStreamingResponse
 
         return AsyncWebhooksResourceWithStreamingResponse(self._client.webhooks)
-
-    @cached_property
-    def emails(self) -> emails.AsyncEmailsResourceWithStreamingResponse:
-        from .resources.emails import AsyncEmailsResourceWithStreamingResponse
-
-        return AsyncEmailsResourceWithStreamingResponse(self._client.emails)
 
     @cached_property
     def navigation_policies(self) -> navigation_policies.AsyncNavigationPoliciesResourceWithStreamingResponse:
