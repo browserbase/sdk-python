@@ -39,8 +39,9 @@ class Data(BaseModel):
     - `FAILED` - agent has failed the run
     - `STOPPED` - run was stopped by the user
     - `TIMED_OUT` - run exceeded maximum time
-    - `PAUSED` - run is paused awaiting input from the caller; the agent's request
-      is the trailing `pause` tool call in the run's messages
+    - `PAUSED` - run waits for you to resume it: the Agent asked for input (its
+      request is the trailing `pause` tool call in the run's messages), or you
+      paused it with the pause endpoint
     """
 
     task: str
