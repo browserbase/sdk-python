@@ -155,6 +155,18 @@ Methods:
 - <code title="delete /v1/secrets/{id}">client.secrets.<a href="./src/browserbase/resources/secrets.py">delete</a>(id) -> None</code>
 - <code title="get /v1/secrets/keypair">client.secrets.<a href="./src/browserbase/resources/secrets.py">get_public_key</a>() -> <a href="./src/browserbase/types/secrets_keypair.py">SecretsKeypair</a></code>
 
+# StaticProxies
+
+Types:
+
+```python
+from browserbase.types import StaticProxy, StaticProxyListResponse
+```
+
+Methods:
+
+- <code title="get /v1/static-proxies">client.static_proxies.<a href="./src/browserbase/resources/static_proxies.py">list</a>(\*\*<a href="src/browserbase/types/static_proxy_list_params.py">params</a>) -> <a href="./src/browserbase/types/static_proxy_list_response.py">StaticProxyListResponse</a></code>
+
 # Sessions
 
 Types:
@@ -177,6 +189,7 @@ Methods:
 - <code title="post /v1/sessions/{id}">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">update</a>(id, \*\*<a href="src/browserbase/types/session_update_params.py">params</a>) -> <a href="./src/browserbase/types/session.py">Session</a></code>
 - <code title="get /v1/sessions">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">list</a>(\*\*<a href="src/browserbase/types/session_list_params.py">params</a>) -> <a href="./src/browserbase/types/session_list_response.py">SessionListResponse</a></code>
 - <code title="get /v1/sessions/{id}/debug">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">debug</a>(id, \*\*<a href="src/browserbase/types/session_debug_params.py">params</a>) -> <a href="./src/browserbase/types/session_live_urls.py">SessionLiveURLs</a></code>
+- <code title="delete /v1/sessions/{id}/artifacts">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">delete_artifacts</a>(id) -> None</code>
 - <code title="put /v1/sessions/{id}/labels">client.sessions.<a href="./src/browserbase/resources/sessions/sessions.py">set_labels</a>(id, \*\*<a href="src/browserbase/types/session_set_labels_params.py">params</a>) -> <a href="./src/browserbase/types/session_set_labels_response.py">SessionSetLabelsResponse</a></code>
 
 ## Downloads
@@ -313,6 +326,52 @@ Methods:
 - <code title="get /v1/webhooks">client.webhooks.<a href="./src/browserbase/resources/webhooks.py">list</a>(\*\*<a href="src/browserbase/types/webhook_list_params.py">params</a>) -> <a href="./src/browserbase/types/webhook_list_response.py">WebhookListResponse</a></code>
 - <code title="delete /v1/webhooks/{id}">client.webhooks.<a href="./src/browserbase/resources/webhooks.py">delete</a>(id) -> None</code>
 - <code title="post /v1/webhooks/{id}/secret">client.webhooks.<a href="./src/browserbase/resources/webhooks.py">rotate_secret</a>(id, \*\*<a href="src/browserbase/types/webhook_rotate_secret_params.py">params</a>) -> <a href="./src/browserbase/types/webhook_rotate_secret_response.py">WebhookRotateSecretResponse</a></code>
+
+# Emails
+
+## Inboxes
+
+Types:
+
+```python
+from browserbase.types.emails import Inbox, InboxListResponse
+```
+
+Methods:
+
+- <code title="post /v1/emails/inboxes">client.emails.inboxes.<a href="./src/browserbase/resources/emails/inboxes/inboxes.py">create</a>(\*\*<a href="src/browserbase/types/emails/inbox_create_params.py">params</a>) -> <a href="./src/browserbase/types/emails/inbox.py">Inbox</a></code>
+- <code title="get /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/browserbase/resources/emails/inboxes/inboxes.py">retrieve</a>(id) -> <a href="./src/browserbase/types/emails/inbox.py">Inbox</a></code>
+- <code title="patch /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/browserbase/resources/emails/inboxes/inboxes.py">update</a>(id, \*\*<a href="src/browserbase/types/emails/inbox_update_params.py">params</a>) -> <a href="./src/browserbase/types/emails/inbox.py">Inbox</a></code>
+- <code title="get /v1/emails/inboxes">client.emails.inboxes.<a href="./src/browserbase/resources/emails/inboxes/inboxes.py">list</a>(\*\*<a href="src/browserbase/types/emails/inbox_list_params.py">params</a>) -> <a href="./src/browserbase/types/emails/inbox_list_response.py">InboxListResponse</a></code>
+- <code title="delete /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/browserbase/resources/emails/inboxes/inboxes.py">delete</a>(id) -> None</code>
+
+### Messages
+
+Types:
+
+```python
+from browserbase.types.emails.inboxes import InboxMessage, MessageListResponse
+```
+
+Methods:
+
+- <code title="get /v1/emails/inboxes/{id}/messages">client.emails.inboxes.messages.<a href="./src/browserbase/resources/emails/inboxes/messages.py">list</a>(id, \*\*<a href="src/browserbase/types/emails/inboxes/message_list_params.py">params</a>) -> <a href="./src/browserbase/types/emails/inboxes/message_list_response.py">MessageListResponse</a></code>
+
+## Domains
+
+Types:
+
+```python
+from browserbase.types.emails import EmailDomain, ListedEmailDomain, DomainListResponse
+```
+
+Methods:
+
+- <code title="post /v1/emails/domains">client.emails.domains.<a href="./src/browserbase/resources/emails/domains.py">create</a>(\*\*<a href="src/browserbase/types/emails/domain_create_params.py">params</a>) -> <a href="./src/browserbase/types/emails/email_domain.py">EmailDomain</a></code>
+- <code title="get /v1/emails/domains/{id}">client.emails.domains.<a href="./src/browserbase/resources/emails/domains.py">retrieve</a>(id) -> <a href="./src/browserbase/types/emails/email_domain.py">EmailDomain</a></code>
+- <code title="get /v1/emails/domains">client.emails.domains.<a href="./src/browserbase/resources/emails/domains.py">list</a>(\*\*<a href="src/browserbase/types/emails/domain_list_params.py">params</a>) -> <a href="./src/browserbase/types/emails/domain_list_response.py">DomainListResponse</a></code>
+- <code title="delete /v1/emails/domains/{id}">client.emails.domains.<a href="./src/browserbase/resources/emails/domains.py">delete</a>(id) -> None</code>
+- <code title="post /v1/emails/domains/{id}/verify">client.emails.domains.<a href="./src/browserbase/resources/emails/domains.py">verify</a>(id) -> <a href="./src/browserbase/types/emails/email_domain.py">EmailDomain</a></code>
 
 # NavigationPolicies
 
