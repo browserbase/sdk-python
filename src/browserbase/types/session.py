@@ -26,9 +26,8 @@ class RiskPolicy(BaseModel):
     version: int
     """The version of the policy the Session ran under.
 
-    A policy starts at version 1 and each update makes the next one. A Session
-    created before policies had versions reports 1, the policy as it stood when
-    versions began.
+    A policy starts at version 1 and each update makes the next one. Sessions from
+    before policies had versions report 1.
     """
 
 
