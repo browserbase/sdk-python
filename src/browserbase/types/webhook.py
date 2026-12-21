@@ -34,6 +34,7 @@ class Webhook(BaseModel):
             "functions.invocations.running",
             "functions.invocations.completed",
             "functions.invocations.failed",
+            "sessions.navigations.allowed",
             "sessions.navigations.blocked",
         ]
     ] = FieldInfo(alias="eventTypes")
