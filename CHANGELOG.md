@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.31.0](https://github.com/browserbase/sdk-python/compare/v1.30.0...v1.31.0) (2026-12-22)
+
+
+### Features
+
+* **api:** sessions report the navigation policy version they ran under, and a policy's old versions can be read ([c074f7f](https://github.com/browserbase/sdk-python/commit/c074f7f16daf4296d96671d66957ce3136aea28d))
+* **api:** webhooks can subscribe to sessions.navigations.allowed ([ab747d8](https://github.com/browserbase/sdk-python/commit/ab747d83097546e87595a7814043af76f56c00de))
+* Email API (private beta) with inboxes, messages, and domains ([1a394d8](https://github.com/browserbase/sdk-python/commit/1a394d8387fd0d76ebac6eb051aa34922453e76d))
+
+
+### Chores
+
+* add `AGENTS.md` for coding agent discoverability ([#244](https://github.com/browserbase/sdk-python/issues/244)) ([b59315d](https://github.com/browserbase/sdk-python/commit/b59315d095baad5e600f138a688f3acaf476316b))
+
+
+### Documentation
+
+* the API reference lists what a failed delete, a fetch over quota and a refused secret rotation answer ([762d960](https://github.com/browserbase/sdk-python/commit/762d960104deefe64157fca8d6eb7e794661dac6))
+* the API reference states a session viewport's defaults and limits (1 to 16384 a side; SDK types now need both sides, as the API does) ([2993529](https://github.com/browserbase/sdk-python/commit/2993529378e22e1e715527747325b4fc30f27d1a))
+* the function invoke reference lists only public browser settings (no change to what the API accepts) ([9c9a3f0](https://github.com/browserbase/sdk-python/commit/9c9a3f0dcd40f2a9af9885ad5afe9193a1f082c4))
+
 ## [1.30.0](https://github.com/browserbase/sdk-python/compare/v1.29.0...v1.30.0) (2026-12-11)
 
 
